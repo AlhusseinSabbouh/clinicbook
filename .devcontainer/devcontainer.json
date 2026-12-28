@@ -1,0 +1,8 @@
+{
+  "name": "ClinicBook",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": { "ghcr.io/devcontainers/features/node:2": { "version": "24" } },
+  "postCreateCommand": "bash setup.sh",
+  "forwardPorts": [5173],
+  "portsAttributes": { "5173": { "label": "ClinicBook", "onAutoForward": "openBrowser" } }
+}

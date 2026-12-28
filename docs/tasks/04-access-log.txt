@@ -1,0 +1,11 @@
+[03/Jan/2027 08:02:11] "GET /api/doctors/1/slots/?date=2027-01-04&visit_type=consultation HTTP/1.1" 200 1013
+[03/Jan/2027 08:05:47] "GET /api/doctors/3/slots/?date=2027-01-05&visit_type=consultation HTTP/1.1" 200 673
+[03/Jan/2027 08:06:02] "GET /api/doctors/3/slots/?date=2027-01-06&visit_type=consultation HTTP/1.1" 500 145
+[03/Jan/2027 08:06:15] "GET /api/doctors/3/slots/?date=2027-01-07&visit_type=consultation HTTP/1.1" 200 673
+[03/Jan/2027 08:31:40] "GET /api/doctors/2/slots/?date=2027-01-06&visit_type=follow_up HTTP/1.1" 200 713
+[03/Jan/2027 08:44:09] "GET /api/doctors/4/slots/?date=2027-01-05&visit_type=procedure HTTP/1.1" 200 593
+[03/Jan/2027 09:12:33] "GET /api/doctors/3/slots/?date=2027-01-04&visit_type=follow_up HTTP/1.1" 500 145
+[03/Jan/2027 09:12:58] "GET /api/doctors/3/slots/?date=2027-01-08&visit_type=follow_up HTTP/1.1" 200 12
+[03/Jan/2027 09:20:21] "GET /api/doctors/1/slots/?date=2027-01-06&visit_type=procedure HTTP/1.1" 200 973
+[03/Jan/2027 09:41:05] "GET /api/doctors/3/slots/?date=2027-01-11&visit_type=consultation HTTP/1.1" 500 145
+[03/Jan/2027 09:41:19] "GET /api/doctors/3/slots/?date=2027-01-12&visit_type=consultation HTTP/1.1" 200 713

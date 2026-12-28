@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "Vue.volar",
+    "anthropic.claude-code",
+    "kilocode.kilo-code",
+    "github.copilot-chat"
+  ]
+}
