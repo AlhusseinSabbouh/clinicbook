@@ -196,6 +196,18 @@ def _():
     return first if first is not True else not_moved(move(patient, completed, at(9)), completed)
 
 
+@check("A confirmed appointment can be moved, and is pending again")
+def _():
+    _doctor, patient, mine = setting(status="confirmed")
+    result = accepted(move(patient, mine, at(9)))
+    if result is not True:
+        return result
+    mine.refresh_from_db()
+    if mine.start != at(9):
+        return f"The start is {mine.start}"
+    return mine.status == "scheduled" or f"The status is '{mine.status}'"
+
+
 @check("Less than 24 hours before the CURRENT start it cannot be moved")
 def _():
     _doctor, patient, mine = setting(hours_away=23)

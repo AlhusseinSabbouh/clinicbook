@@ -318,6 +318,7 @@ def start(options):
         print(f"  ClinicBook:  {url}")
         print(f"  Staff admin: http://127.0.0.1:{api_port}/admin/")
         print("  Patients:    sara, yusuf, nora")
+        print("  Doctors:     amal, karim, layla, omar")
         print("  Staff:       staff")
         print("  Password:    demo12345 (for everyone)")
         print("  Stop:        press Ctrl+C in this window")

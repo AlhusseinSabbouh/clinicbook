@@ -13,6 +13,14 @@ class Doctor(models.Model):
     specialty = models.CharField(max_length=20, choices=Specialty.choices)
     bio = models.CharField(max_length=255, blank=True)
     is_active = models.BooleanField(default=True)
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="doctor",
+        help_text="The login of this doctor, if there is one.",
+    )
 
     class Meta:
         ordering = ["name"]
@@ -72,7 +80,8 @@ class Appointment(models.Model):
         PROCEDURE = "procedure", "Procedure (60 min)"
 
     class Status(models.TextChoices):
-        SCHEDULED = "scheduled", "Scheduled"
+        SCHEDULED = "scheduled", "Pending"
+        CONFIRMED = "confirmed", "Confirmed"
         COMPLETED = "completed", "Completed"
         CANCELLED = "cancelled", "Cancelled"
 

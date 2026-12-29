@@ -8,10 +8,11 @@ from rest_framework.views import APIView
 
 from clinic import reports, services
 from clinic.models import Appointment, Doctor
-from clinic.permissions import IsPatient
+from clinic.permissions import IsDoctor, IsPatient
 from clinic.serializers import (
     AppointmentSerializer,
     BookingSerializer,
+    DoctorAppointmentSerializer,
     DoctorSerializer,
     SlotQuerySerializer,
 )
@@ -26,6 +27,7 @@ class MeView(APIView):
                 "name": user.get_full_name() or user.username,
                 "is_staff": user.is_staff,
                 "is_patient": hasattr(user, "patient"),
+                "is_doctor": hasattr(user, "doctor"),
             }
         )
 
@@ -71,6 +73,18 @@ class CancelAppointmentView(APIView):
         )
         services.cancel_appointment(appointment)
         return Response(AppointmentSerializer(appointment).data)
+
+
+class ScheduleView(APIView):
+    """The appointments of the signed-in doctor."""
+
+    permission_classes = [IsDoctor]
+
+    def get(self, request):
+        appointments = Appointment.objects.filter(doctor=request.user.doctor).select_related(
+            "patient__user"
+        )
+        return Response(DoctorAppointmentSerializer(appointments, many=True).data)
 
 
 class DoctorReportView(APIView):

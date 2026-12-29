@@ -16,6 +16,7 @@ function signOut() {
     <nav v-if="session.user">
       <RouterLink to="/">Doctors</RouterLink>
       <RouterLink v-if="session.user.is_patient" to="/appointments">My appointments</RouterLink>
+      <RouterLink v-if="session.user.is_doctor" to="/schedule">My schedule</RouterLink>
     </nav>
     <div v-if="session.user" class="who">
       <span>{{ session.user.name }}</span>

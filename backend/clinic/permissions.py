@@ -8,3 +8,12 @@ class IsPatient(BasePermission):
 
     def has_permission(self, request, view):
         return bool(request.user.is_authenticated and hasattr(request.user, "patient"))
+
+
+class IsDoctor(BasePermission):
+    """Allow only signed-in users who have a doctor profile."""
+
+    message = "Only doctors can do this."
+
+    def has_permission(self, request, view):
+        return bool(request.user.is_authenticated and hasattr(request.user, "doctor"))

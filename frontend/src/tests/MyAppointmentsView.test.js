@@ -14,6 +14,7 @@ const scheduled = {
   start: '2035-01-01T09:00:00Z',
   end: '2035-01-01T09:30:00Z',
   status: 'scheduled',
+  status_label: 'Pending',
   reason: '',
 }
 
@@ -22,15 +23,16 @@ beforeEach(() => vi.resetAllMocks())
 test('shows an appointment and cancels it', async () => {
   api.get
     .mockResolvedValueOnce([scheduled])
-    .mockResolvedValueOnce([{ ...scheduled, status: 'cancelled' }])
+    .mockResolvedValueOnce([{ ...scheduled, status: 'cancelled', status_label: 'Cancelled' }])
   const page = await render(MyAppointmentsView)
   expect(page.textContent).toContain('Dr. Test')
+  expect(page.textContent).toContain('Pending')
 
   page.querySelector('button').click()
   await settle()
 
   expect(api.post).toHaveBeenCalledWith('/appointments/7/cancel/')
-  expect(page.textContent).toContain('cancelled')
+  expect(page.textContent).toContain('Cancelled')
   expect(page.querySelector('button')).toBeNull()
 })
 

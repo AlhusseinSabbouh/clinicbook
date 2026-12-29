@@ -1,4 +1,4 @@
-"""Module 02: does the doctor filter do what the task says? Any code that behaves right passes.
+"""Module 02: can a doctor confirm an appointment, and nobody else?
 
 Run it in a terminal in your clinicbook folder:
 
@@ -122,53 +122,94 @@ def run_checks():
 # ---------- The rules ----------
 
 
-def names(query=""):
-    make_doctor("Dr. Heart", "cardiology")
-    make_doctor("Dr. Retired", "cardiology", active=False)
-    make_doctor("Dr. General", "general")
-    response = client(make_patient().user).get(f"/api/doctors/{query}")
-    if response.status_code != 200:
-        return f"The answer was {response.status_code}"
-    return sorted(d["name"] for d in response.json())
+def login_of(doctor):
+    doctor.user = get_user_model().objects.create_user(f"login-{doctor.id}")
+    doctor.save()
+    return doctor.user
 
 
-def same(found, wanted):
-    return found == wanted or f"Found: {found}"
+def confirm(user, appointment):
+    return client(user).post(f"/api/appointments/{appointment.id}/confirm/")
 
 
-@check("?specialty=cardiology returns only active cardiologists")
+def setting(status="scheduled", start=None):
+    doctor = make_doctor()
+    mine = make_appointment(doctor, make_patient(), start or at(9), status=status)
+    return login_of(doctor), mine
+
+
+def endpoint_works():
+    """An answer like 404 only counts when the endpoint exists."""
+    doctor = make_doctor("Dr. Probe")
+    probe = make_appointment(doctor, make_patient("probe"), at(9))
+    return confirm(login_of(doctor), probe).status_code < 300
+
+
+def not_confirmed(user, appointment, wanted=None):
+    before = appointment.status
+    if not endpoint_works():
+        return "The first rule must pass before this one counts"
+    response = confirm(user, appointment)
+    appointment.refresh_from_db()
+    if appointment.status != before:
+        return f"The status is now '{appointment.status}'"
+    if wanted:
+        return response.status_code == wanted or f"The answer was {response.status_code}"
+    return refused(response)
+
+
+@check("A doctor can confirm a pending appointment")
 def _():
-    return same(names("?specialty=cardiology"), ["Dr. Heart"])
+    user, mine = setting()
+    result = accepted(confirm(user, mine))
+    if result is not True:
+        return result
+    mine.refresh_from_db()
+    return mine.status == "confirmed" or f"The status is '{mine.status}'"
 
 
-@check("Without the parameter, the list is the same as before")
+@check("Another doctor's appointment looks as if it does not exist (404)")
 def _():
-    return same(names(), ["Dr. General", "Dr. Heart"])
+    _user, mine = setting()
+    return not_confirmed(login_of(make_doctor("Dr. Other")), mine, wanted=404)
 
 
-@check("An empty value also returns the full list")
+@check("A patient cannot confirm (403), not even their own appointment")
 def _():
-    return same(names("?specialty="), ["Dr. General", "Dr. Heart"])
+    _user, mine = setting()
+    return not_confirmed(mine.patient.user, mine, wanted=403)
 
 
-@check("A valid specialty without doctors returns an empty list")
+@check("A cancelled or completed appointment cannot be confirmed")
 def _():
-    return same(names("?specialty=dermatology"), [])
+    user, cancelled = setting("cancelled")
+    completed = make_appointment(cancelled.doctor, cancelled.patient, at(11), status="completed")
+    first = not_confirmed(user, cancelled)
+    if first is not True:
+        return first
+    response = confirm(user, completed)
+    completed.refresh_from_db()
+    return refused(response) if completed.status == "completed" else "A completed one changed"
 
 
-@check("An unknown specialty returns 400 with a message for the specialty")
+@check("A confirmed appointment cannot be confirmed again")
 def _():
-    response = client(make_patient().user).get("/api/doctors/?specialty=magic")
-    if response.status_code != 400:
-        return f"The answer was {response.status_code}"
-    return "specialty" in response.json() or f"The message was {response.json()}"
+    return not_confirmed(*setting("confirmed"))
 
 
-@check("The fields in the response did not change")
+@check("An appointment that has already started cannot be confirmed")
 def _():
-    make_doctor()
-    found = sorted(client(make_patient().user).get("/api/doctors/").json()[0])
-    return same(found, ["bio", "id", "name", "specialty", "specialty_label"])
+    return not_confirmed(*setting(start=timezone.now() - timedelta(minutes=5)))
+
+
+@check("The patient can still cancel a confirmed appointment")
+def _():
+    _user, mine = setting("confirmed")
+    result = accepted(client(mine.patient.user).post(f"/api/appointments/{mine.id}/cancel/"))
+    if result is not True:
+        return result
+    mine.refresh_from_db()
+    return mine.status == "cancelled" or f"The status is '{mine.status}'"
 
 
 sys.exit(run_checks())

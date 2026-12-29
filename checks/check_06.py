@@ -126,7 +126,7 @@ def report(period, day=MONDAY):
     doctor = make_doctor(periods=((0, 9, 12), (1, 10, 12)))
     Schedule.objects.filter(doctor=doctor, weekday=1).update(end_time=time(12, 30))
     patient, tuesday = make_patient(), MONDAY + timedelta(days=1)
-    make_appointment(doctor, patient, at(9))
+    make_appointment(doctor, patient, at(9), status="confirmed")
     make_appointment(doctor, patient, at(10, day=tuesday), "follow_up")
     make_appointment(doctor, patient, at(11, day=tuesday), "follow_up", "cancelled")
     staff = get_user_model().objects.create_superuser("check-staff", password="x")

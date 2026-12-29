@@ -26,6 +26,7 @@ class BookingSerializer(serializers.Serializer):
 class AppointmentSerializer(serializers.ModelSerializer):
     doctor_name = serializers.CharField(source="doctor.name", read_only=True)
     visit_type_label = serializers.CharField(source="get_visit_type_display", read_only=True)
+    status_label = serializers.CharField(source="get_status_display", read_only=True)
 
     class Meta:
         model = Appointment
@@ -38,5 +39,28 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "start",
             "end",
             "status",
+            "status_label",
+            "reason",
+        ]
+
+
+class DoctorAppointmentSerializer(serializers.ModelSerializer):
+    """What a doctor sees: the visit and the patient's name, but no contact details."""
+
+    patient_name = serializers.CharField(source="patient", read_only=True)
+    visit_type_label = serializers.CharField(source="get_visit_type_display", read_only=True)
+    status_label = serializers.CharField(source="get_status_display", read_only=True)
+
+    class Meta:
+        model = Appointment
+        fields = [
+            "id",
+            "patient_name",
+            "visit_type",
+            "visit_type_label",
+            "start",
+            "end",
+            "status",
+            "status_label",
             "reason",
         ]

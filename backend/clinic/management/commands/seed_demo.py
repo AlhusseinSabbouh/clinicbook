@@ -10,11 +10,12 @@ from clinic.services import VISIT_DURATIONS
 
 PASSWORD = "demo12345"
 
+# id, username, name, specialty, bio
 DOCTORS = [
-    (1, "Dr. Amal Haddad", "general", "Family medicine and routine check-ups"),
-    (2, "Dr. Karim Nasser", "cardiology", "Heart rhythm and blood pressure"),
-    (3, "Dr. Layla Farouk", "pediatrics", "Children from birth to 16 years"),
-    (4, "Dr. Omar Saleh", "dermatology", "Skin conditions and minor procedures"),
+    (1, "amal", "Dr. Amal Haddad", "general", "Family medicine and routine check-ups"),
+    (2, "karim", "Dr. Karim Nasser", "cardiology", "Heart rhythm and blood pressure"),
+    (3, "layla", "Dr. Layla Farouk", "pediatrics", "Children from birth to 16 years"),
+    (4, "omar", "Dr. Omar Saleh", "dermatology", "Skin conditions and minor procedures"),
 ]
 
 # doctor id -> list of (weekdays, start, end); 0 = Monday
@@ -48,8 +49,11 @@ class Command(BaseCommand):
                 username, f"{username}@example.com", PASSWORD, first_name=first, last_name=last
             )
             patients.append(Patient.objects.create(user=user, phone=phone, date_of_birth=born))
-        for pk, name, specialty, bio in DOCTORS:
-            Doctor.objects.create(pk=pk, name=name, specialty=specialty, bio=bio)
+        for pk, username, name, specialty, bio in DOCTORS:
+            user = user_model.objects.create_user(
+                username, f"{username}@example.com", PASSWORD, first_name=name
+            )
+            Doctor.objects.create(pk=pk, user=user, name=name, specialty=specialty, bio=bio)
         for doctor_id, periods in SCHEDULES.items():
             for weekdays, start, end in periods:
                 for weekday in weekdays:

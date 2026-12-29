@@ -26,6 +26,14 @@ def doctor(db):
 
 
 @pytest.fixture
+def doctor_user(doctor):
+    """The login of the doctor above."""
+    doctor.user = get_user_model().objects.create_user("doctor")
+    doctor.save()
+    return doctor.user
+
+
+@pytest.fixture
 def patient(db):
     return make_patient("patient")
 

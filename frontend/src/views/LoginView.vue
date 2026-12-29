@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { login } from '../session'
+import { login, session } from '../session'
 
 const router = useRouter()
 const username = ref('')
@@ -12,7 +12,7 @@ async function submit() {
   error.value = ''
   try {
     await login(username.value, password.value)
-    router.push('/')
+    router.push(session.user.is_doctor ? '/schedule' : '/')
   } catch (failure) {
     error.value = failure.message
   }
@@ -29,6 +29,8 @@ async function submit() {
     </label>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <button class="primary">Sign in</button>
-    <p class="hint">Demo patients: sara, yusuf, nora. Password: demo12345</p>
+    <p class="hint">
+      Demo patients: sara, yusuf, nora. Demo doctors: amal, karim, layla, omar. Password: demo12345
+    </p>
   </form>
 </template>

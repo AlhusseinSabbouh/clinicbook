@@ -43,7 +43,7 @@ onMounted(load)
         <p v-if="item.reason">{{ item.reason }}</p>
       </div>
       <div class="actions">
-        <span class="status" :class="item.status">{{ item.status }}</span>
+        <span class="status" :class="item.status">{{ item.status_label }}</span>
         <button v-if="item.status === 'scheduled'" @click="cancel(item)">Cancel</button>
       </div>
     </li>

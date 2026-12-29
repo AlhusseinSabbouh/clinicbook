@@ -1,6 +1,7 @@
 # ClinicBook
 
 A small appointment-booking app: patients choose a doctor, book a free time and cancel it.
+Doctors see their own appointments.
 It is a practice project. All names and data are invented.
 
 **Stack:** Django REST Framework and SQLite in `backend/`, Vue 3 and Vite in `frontend/`.
@@ -33,7 +34,17 @@ Everyone's password is `demo12345`.
 | Who | Usernames | Where |
 |---|---|---|
 | Patients | `sara`, `yusuf`, `nora` | the app |
+| Doctors | `amal`, `karim`, `layla`, `omar` | the app, on the page "My schedule" |
 | Staff | `staff` | the admin address that `start` prints |
+
+## The status of an appointment
+
+| On the screen | In the code | Meaning |
+|---|---|---|
+| Pending | `scheduled` | Booked. The doctor has not answered yet |
+| Confirmed | `confirmed` | The doctor said yes |
+| Completed | `completed` | The visit took place. Staff set it in the admin |
+| Cancelled | `cancelled` | It does not take place. Its time is free again |
 
 ## In the workshop
 

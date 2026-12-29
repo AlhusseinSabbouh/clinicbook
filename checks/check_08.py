@@ -161,6 +161,11 @@ def _():
     return is_status(status_after(31), "no_show")
 
 
+@check("Rule 1: a confirmed appointment also becomes a no-show")
+def _():
+    return is_status(status_after(31, "confirmed"), "no_show")
+
+
 @check("Rule 1: exactly 30 minutes after the start it becomes a no-show")
 def _():
     return is_status(status_after(30), "no_show")

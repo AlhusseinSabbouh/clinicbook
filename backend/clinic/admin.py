@@ -10,7 +10,7 @@ class ScheduleInline(admin.TabularInline):
 
 @admin.register(Doctor)
 class DoctorAdmin(admin.ModelAdmin):
-    list_display = ["name", "specialty", "is_active"]
+    list_display = ["name", "specialty", "is_active", "user"]
     list_filter = ["specialty", "is_active"]
     inlines = [ScheduleInline]
 

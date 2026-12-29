@@ -54,7 +54,8 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); }
 .slots label:focus-within { outline: 3px solid #f0a830; outline-offset: 2px; }
 .slots .chosen { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-.status { font-size: 0.82rem; font-weight: 600; text-transform: capitalize; padding: 0.15rem 0.6rem; border-radius: 99px; background: #e9eeec; color: var(--muted); }
+.status { font-size: 0.82rem; font-weight: 600; padding: 0.15rem 0.6rem; border-radius: 99px; background: #e9eeec; color: var(--muted); }
 .status.scheduled { background: var(--accent-soft); color: var(--accent); }
+.status.confirmed { background: var(--accent); color: #fff; }
 .error { color: var(--danger); font-weight: 600; }
 .hint { font-size: 0.88rem; }

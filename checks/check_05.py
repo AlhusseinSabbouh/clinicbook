@@ -181,6 +181,11 @@ def _():
     return accepted(second(at(11)))
 
 
+@check("Rule 5: a confirmed appointment blocks its time")
+def _():
+    return refused(second(at(10), status="confirmed"))
+
+
 @check("Rule 5: a cancelled appointment does not block its time")
 def _():
     return accepted(second(at(10), status="cancelled"))

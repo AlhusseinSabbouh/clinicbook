@@ -9,7 +9,7 @@ the code breaks a rule, fix the code, not the test.
 2. The whole appointment fits inside one of the doctor's working periods.
 3. A doctor never has two appointments at the same time, not even partly.
 4. One appointment may start at the exact minute another one ends.
-5. A cancelled appointment does not block its time.
+5. A pending or confirmed appointment blocks its time. A cancelled one does not.
 6. Different doctors can have appointments at the same time.
 
 ## Visit lengths
